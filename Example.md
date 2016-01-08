@@ -16,6 +16,10 @@ Now we're ready to create a new cookbook repository for our stack. The default o
 
 If you want to skip the execution of `update_custom_cookbooks` on the remote stack, pass the `--no-update` flag.
 
+It should look something like this:
+
+![Run Berks](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/berks.gif)
+
 #### json
 
 TODO
