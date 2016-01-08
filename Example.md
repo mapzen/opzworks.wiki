@@ -4,9 +4,11 @@ Create an OpsWorks stack: `myapp::dev::us-east`. Note that the naming convention
 
 ![Create a Stack](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/stack.png)
 
+Edit the stack settings for `myapp::dev::us-east`. Set `Use Custom Chef Cookbooks` to `Yes`. Set the repository URL to `https://s3.amazonaws.com/<berks-s3-bucket>/myapp-dev-us-east/cookbooks.tgz`. Replace `<berks-s3-bucket>` with the name of the S3 bucket you specified when we got started. Note that you'll need to create the bucket manually: `aws s3 mb s3://<my_bucket>`. You'll want to create an IAM user as well, the credentials for which you can specify in the fields provided. The user only needs `s3:Get` and `s3:List` permissions.
+
 To go along with this new stack, we need a github repo called `opsworks-myapp`. Create a new branch in the repo called `dev-us-east`. This corresponds directly to the env::region portion of the stack name, so if we add another stack in the future called `myapp::prod::us-west`, we would create a new branch called `prod-us-east`. Clone the repo locally to `<berks-repository-path>/opsworks-myapp`. Create a new Berksfile in the repo with whatever contents you need to run your stack. I'm going to assume a working knowledge of Berkshelf.
 
-Edit the stack settings for `myapp::dev::us-east`. Set `Use Custom Chef Cookbooks` to `Yes`. Set the repository URL to `https://s3.amazonaws.com/<berks-s3-bucket>/myapp-dev-us-east/cookbooks.tgz`. Replace `<berks-s3-bucket>` with the name of the S3 bucket you specified when we got started. Note that you'll need to create the bucket manually: `aws s3 mb s3://<my_bucket>`. You'll want to create an IAM user as well, the credentials for which you can specify in the fields provided. The user only needs `s3:Get` and `s3:List` permissions.
+![Create Repo](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/repo.gif)
 
 Now we're ready to create a new cookbook repository for our stack. The default opzworks behavior for the `berks` command is to build the berkshelf, bundle it as cookbooks.tgz, and upload it to `<berks-s3-bucket>/project-env-region/cookbooks.tgz`. It will then execute `update_custom_cookbooks` on the stack so that the stack instances retrieve our updated cookbooks.
 
