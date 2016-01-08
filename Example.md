@@ -1,5 +1,3 @@
-#### berks
-
 Create an OpsWorks stack: `myapp::dev::us-east`. Note that the naming convention here is important. To use this workflow, you need to adhere to the naming convention of app::env::region. If your app name will have multiple words, use underscores, e.g. my_app.
 
 ![Create a Stack](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/stack.png)
@@ -11,6 +9,8 @@ To go along with this new stack, we need a github repo called `opsworks-myapp`. 
 ![Create Repo](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/repo.gif)
 
 Now we're ready to create a new cookbook repository for our stack. The default opzworks behavior for the `berks` command is to build the berkshelf, bundle it as cookbooks.tgz, and upload it to `<berks-s3-bucket>/project-env-region/cookbooks.tgz`. It will then execute `update_custom_cookbooks` on the stack so that the stack instances retrieve our updated cookbooks.
+
+#### berks
 
 `opzworks berks myapp` will work in our case if the only stack we have created is myapp. If you have any other stacks that match `myapp`, the code will exit with a message that it detected more than one matching stack, in which case you need to be more explicit: `opzworks berks myapp::dev::us-east`, for example.
 
