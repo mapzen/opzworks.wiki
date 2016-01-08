@@ -32,7 +32,7 @@ berks-repository-path = /Users/grant/repos/mapzen/projects-opsworks
 
 ### Setup Conventions/Workflow for Berks/JSON Commands
 
-![workflow](img/flow.png)
+![workflow](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/flow.png)
 
 This gem makes a number of assumptions in order to enforce a specific workflow. First among them is
 the Opsworks stack naming convection. This will need to adhere to the following format:
