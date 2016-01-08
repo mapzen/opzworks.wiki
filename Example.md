@@ -22,4 +22,44 @@ It should look something like this:
 
 #### json
 
-TODO
+Managing stack json works more or less the same way. In our `opsworks-myapp` repo, in the same `dev-us-east` branch, create a file called `stack.json`. If you go into the Opsworks stack settings for our stack, you can copy out anything that already might exist there.
+
+It should look something like the following (any valid json blob will suffice for our example):
+
+```json
+{
+  "opsworks": {
+    "ruby_version": "2.2"
+  },
+  "ruby": {
+    "patch_version": "3"
+  },
+  "sensu": {
+    "version": "0.21.0-1"
+  },
+  "mapzen": {
+    "environment": "prod"
+  },
+  "uchiwa": {
+    "version": "0.13.0-1",
+    "install_method": "http",
+    "settings": {
+      "users": [
+        {
+          "username" : "user",
+          "password": "redacted",
+          "role": {
+            "readonly": false
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Now we want to push this to our stack, so we'll run `opzworks json myapp::dev`. The output would look similar to this:
+
+![Run JSON](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/json.png)
+
+You can now manage all your stack custom json from a the `opsworks-myapp` github repo.
