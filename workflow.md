@@ -1,5 +1,3 @@
-### Setup Conventions/Workflow for Berks/JSON Commands
-
 ![workflow](https://raw.githubusercontent.com/wiki/mapzen/opzworks/img/flow.png)
 
 This gem makes a number of assumptions in order to enforce a specific workflow. First among them is

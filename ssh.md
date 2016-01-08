@@ -1,5 +1,3 @@
-## SSH Command Overview
-
 Generate and update SSH configuration files, or alternatively return a list of IPs for matching stacks.
 
 Host names are based off the stack naming convention, `project_name::env::region`. The default

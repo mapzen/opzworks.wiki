@@ -1,5 +1,3 @@
-## Example Walkthrough From A-Z
-
 #### berks
 
 Create an OpsWorks stack: `myapp::dev::us-east`. Note that the naming convention here is important. To use this workflow, you need to adhere to the naming convention of app::env::region. If your app name will have multiple words, use underscores, e.g. my_app.
