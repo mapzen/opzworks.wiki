@@ -19,6 +19,6 @@ berks-s3-bucket       = mapzen.opsworks
 berks-repository-path = /Users/grant/repos/mapzen/projects-opsworks
 ```
 
-    ssh-user-name is your opsworks user name
-    berks-github-org is the Github org under which you'll have all the repos we'll be working with to manage your
-    OpsWorks stacks
+ssh-user-name is your opsworks user name
+
+berks-github-org is the Github org under which you'll have all the repos we'll be working with to manage your OpsWorks stacks
