@@ -6,7 +6,7 @@ If you use AWS Opsworks, and want a command line interface that allows you to:
 * manage stack json
 * generate ssh configurations
 
-## Getting Started Guides
+## Guides
 
 * [Initial Setup](https://github.com/mapzen/opzworks/wiki/Setup)
 * [Conventions and Workflow](https://github.com/mapzen/opzworks/wiki/Workflow)
