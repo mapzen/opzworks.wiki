@@ -13,6 +13,9 @@ the `AWS_CONFIG_FILE` environment variable. It should already look something lik
     region                = us-east-1
     output                = json
 
+Note that if you're using `~/.aws/credentials` in addition to `~/.aws/config`, you need to
+have an explicit `[default]` block specified there as well.
+
 If you want the gem to read from an environment other than 'default', you can do so
 by exporting the `AWS_PROFILE` environment variable. It should be set to whatever profile
 name you have defined that you want to use in the config file.
