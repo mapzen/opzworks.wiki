@@ -5,7 +5,8 @@ Install [ChefDK](https://downloads.chef.io/chef-dk/)
 `gem install opzworks`
 
 The gem reads information from `~/.aws/config`, or from the file referenced by
-the `AWS_CONFIG_FILE` environment variable. It should already look something like this:
+the `AWS_CONFIG_FILE` environment variable. It should already look something like this,
+and you can just symlink ~/.aws/credentials to it:
 
     [default]
     aws_access_key_id     = ilmiochiaveID
@@ -13,8 +14,10 @@ the `AWS_CONFIG_FILE` environment variable. It should already look something lik
     region                = us-east-1
     output                = json
 
-Note that if you're using `~/.aws/credentials` in addition to `~/.aws/config`, you need to
+If you're using `~/.aws/credentials` in addition to `~/.aws/config`, you need to
 have an explicit `[default]` block specified there as well.
+
+Note of the above is Opzworks specific. Please reference the [AWS config file](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html#cli-config-files) guide.
 
 If you want the gem to read from an environment other than 'default', you can do so
 by exporting the `AWS_PROFILE` environment variable. It should be set to whatever profile
