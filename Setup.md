@@ -17,7 +17,7 @@ and you can just symlink ~/.aws/credentials to it:
 If you're using `~/.aws/credentials` in addition to `~/.aws/config`, you need to
 have an explicit `[default]` block specified there as well.
 
-Note of the above is Opzworks specific. Please reference the [AWS config file](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html#cli-config-files) guide.
+None of the above is Opzworks specific. Please reference the [AWS config file](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html#cli-config-files) guide.
 
 If you want the gem to read from an environment other than 'default', you can do so
 by exporting the `AWS_PROFILE` environment variable. It should be set to whatever profile
