@@ -27,13 +27,18 @@ by exporting the `AWS_PROFILE` environment variable. It should be set to whateve
 name you have defined that you want to use in the config file.
 
 #### Opzworks Config File
-Add the following section to `~/.opzworks/config` (or override the config file location via OPZWORKS_CONFIG_FILE):
+
+Opzworks reads from `~/.opzworks/config`, or from the file specified in the OPZWORKS_CONFIG_FILE environment variable.
+
+Add the following block to the config file:
 
     [opzworks]
     ssh-user-name         = <MY SSH USER NAME>
     berks-repository-path = <PATH TO OPSWORKS BERKSHELF REPOSITORIES>
     berks-github-org      = <GITHUB ORG THAT YOUR OPSWORKS REPOSITORIES EXIST UNDER>
     berks-s3-bucket       = <AN EXISTING S3 BUCKET>
+
+You can specify multiple blocks, and select which is used via the OPZWORKS_PROFILE environment variable.
 
 The `ssh-user-name` value should be set to the username you want to use when
 logging in remotely, most probably the user name from your _My Settings_ page
