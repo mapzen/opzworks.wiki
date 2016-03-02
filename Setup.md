@@ -4,6 +4,7 @@ Install [ChefDK](https://downloads.chef.io/chef-dk/)
 
 `gem install opzworks`
 
+#### AWS Config File
 The gem reads information from `~/.aws/config`, or from the file referenced by
 the `AWS_CONFIG_FILE` environment variable. It should already look something like this,
 and you can just symlink ~/.aws/credentials to it:
@@ -23,7 +24,8 @@ If you want the gem to read from an environment other than 'default', you can do
 by exporting the `AWS_PROFILE` environment variable. It should be set to whatever profile
 name you have defined that you want to use in the config file.
 
-Add the following section to `~/.aws/config`:
+#### Opzworks Config File
+Add the following section to `~/.opzworks/config` (or override the config file location via OPZWORKS_CONFIG_FILE):
 
     [opzworks]
     ssh-user-name         = <MY SSH USER NAME>
