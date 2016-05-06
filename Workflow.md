@@ -66,6 +66,14 @@ If we placed that Berkshelf file in opsworks-elastic, in the prod-us-east branch
 * push the resultant cookbook tarball to: s3://opzworks/elastic-prod-us-east/cookbooks.tgz
 * run `update_custom_cookbook` on the stack (unless you pass the `--no-update` flag)
 
+Note that if you want to update the dependencies defined in the Berksfile, you need to run with the `-u` flag. This behavior mimics that of the `gem` and `berks` commands. So for example if you have an existing Berksfile and Berksfile.lock that you've build previously, and you have updated a tag in Berksfile to reflect a change you want to push, you need to either run:
+
+`opzworks berks stack::env::region -u`, which will update the lockfile to reflect both the change to the cookbook you've updated, as well as update any unpinned dependencies (so if, for example, your cookbook requires the python cookbook without specifying the version, and there is a newer version available, that will get pulled in).
+
+or
+
+`opzworks berks stack::env::region -u -c [cookbook1] [cookbook2] ...`, which will only update the cookbook(s) referenced.
+
 Your stack should be configured to use a berkshelf from an S3 archive. The url will look as below:
 
     https://s3.amazonaws.com/opzworks/elastic-prod-us-east/cookbooks.tgz
