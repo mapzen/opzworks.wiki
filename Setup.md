@@ -1,6 +1,6 @@
 #### System Setup
 
-You should have a recent ruby version (2.x) installed.
+Install Ruby 2.3+
 
 Install [ChefDK](https://downloads.chef.io/chef-dk/)
 
