@@ -32,7 +32,7 @@ Opzworks reads from `~/.opzworks/config`, or from the file specified in the OPZW
 
 Add the following block to the config file:
 
-    [opzworks]
+    [default]
     ssh-user-name         = <MY SSH USER NAME>
     berks-repository-path = <PATH TO OPSWORKS BERKSHELF REPOSITORIES>
     berks-github-org      = <GITHUB ORG THAT YOUR OPSWORKS REPOSITORIES EXIST UNDER>
